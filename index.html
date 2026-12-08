@@ -62,7 +62,6 @@ a { color: inherit; text-decoration: none; }
 ::selection { background: var(--accent); color: #fff; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
 
-/* NAV */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   background: rgba(10,10,11,0.72);
@@ -100,7 +99,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 }
 .nav-cta:hover { background: var(--accent-soft); }
 
-/* BUTTONS */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--body); font-weight: 500; font-size: 0.9375rem;
@@ -112,10 +110,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line-2); }
 .btn-ghost:hover { border-color: var(--muted); }
 
-/* WRAP */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
 
-/* SECTION LABEL */
 .section-label {
   font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
   letter-spacing: 0.12em; text-transform: uppercase;
@@ -123,11 +119,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 }
 .section-label .num { color: var(--accent); margin-right: 8px; }
 
-/* REVEAL */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
-/* HERO */
 .hero { padding: 160px 0 120px; position: relative; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .hero-label {
@@ -143,7 +137,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .hero-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
 
-/* REPORT PREVIEW */
 .preview {
   background: var(--bg-2); border: 1px solid var(--line);
   border-radius: 10px; overflow: hidden;
@@ -210,7 +203,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 .issue-text { font-size: 0.8125rem; color: var(--text); line-height: 1.5; margin-bottom: 10px; }
 .issue-action { font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); }
 
-/* SECTION BASE */
 section { padding: 120px 0; position: relative; z-index: 1; }
 .section-head { max-width: 720px; margin-bottom: 64px; }
 .section-head.tight { margin-bottom: 0; }
@@ -219,7 +211,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .section-head p + p { margin-top: 14px; }
 .section-head p strong { color: var(--text); font-weight: 500; }
 
-/* MARKET */
 .market-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
 .market-data { font-family: var(--mono); font-size: 0.8125rem; }
 .market-block { padding: 20px 0; border-top: 1px solid var(--line); }
@@ -251,7 +242,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .viz-value { color: var(--text); font-weight: 500; min-width: 48px; text-align: right; }
 .viz-note { margin-top: 20px; font-size: 0.75rem; color: var(--dim); font-family: var(--mono); }
 
-/* REPORTS */
 .reports-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .report-card {
   background: var(--bg-2); border: 1px solid var(--line);
@@ -376,7 +366,11 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   color: var(--muted);
 }
 
-/* horizontal bars */
+/* dispatcher card spans both columns (removes the empty column) */
+.chart-dispatchers {
+  grid-column: 1 / -1;
+}
+
 .hbar { display: flex; flex-direction: column; gap: 6px; }
 .hbar-row {
   display: grid; grid-template-columns: 72px 1fr auto;
@@ -412,7 +406,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   min-width: 60px;
 }
 
-/* donut */
 .donut-wrap {
   display: flex; align-items: center; gap: 20px;
   flex-wrap: wrap;
@@ -458,7 +451,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .legend-label { color: var(--muted); flex: 1; }
 .legend-value { color: var(--text); }
 
-/* line chart */
 .line-chart {
   width: 100%; height: auto;
   display: block;
@@ -473,10 +465,8 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   width: 10px; height: 2px; border-radius: 1px;
 }
 
-/* channels */
 .channels { display: flex; flex-direction: column; gap: 6px; }
 
-/* table */
 .dash-table {
   width: 100%; border-collapse: collapse;
   font-family: var(--mono); font-size: 0.75rem;
@@ -497,7 +487,22 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .dash-table tbody tr:last-child td { border-bottom: none; }
 .dash-table tbody tr:hover td { background: var(--bg-3); }
 
-/* filter pill */
+/* team total row */
+.dash-table tr.team-total td {
+  border-top: 1px solid var(--line-2);
+  border-bottom: none;
+  background: var(--bg-3);
+  font-weight: 500;
+  color: var(--text);
+}
+.dash-table tr.team-total td:first-child {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dash-table tr.team-total:hover td { background: var(--bg-3); }
+
 .filter-pill {
   display: none; align-items: center; gap: 8px;
   padding: 6px 10px; margin-bottom: 12px;
@@ -528,7 +533,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   border-radius: 50%; background: var(--accent);
 }
 
-/* TEAM */
 .team { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .team h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
@@ -544,7 +548,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .role-name { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
 .role-desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
 
-/* PRICING */
 .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .price-display { padding-top: 8px; }
 .price-number {
@@ -572,7 +575,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 }
 .price-cta { margin-top: 28px; }
 
-/* CONTACT */
 .contact { background: var(--bg-2); border-top: 1px solid var(--line); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .contact h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
@@ -640,7 +642,6 @@ form { display: flex; flex-direction: column; gap: 18px; }
 .form-success p { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
 .form-success a { color: var(--accent); }
 
-/* FOOTER */
 footer { border-top: 1px solid var(--line); padding: 40px 0; }
 .foot {
   display: flex; justify-content: space-between; align-items: center;
@@ -654,7 +655,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
 }
 .foot-email:hover { color: var(--accent); }
 
-/* RESPONSIVE */
 @media (max-width: 960px) {
   .hero-grid, .market-grid, .team-grid, .pricing-grid, .contact-grid {
     grid-template-columns: 1fr; gap: 48px;
@@ -681,6 +681,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .dash-filters { width: 100%; }
   .donut-wrap { flex-direction: column; align-items: flex-start; }
   .hbar-row { grid-template-columns: 60px 1fr auto; }
+
+  /* allow the dispatcher table to scroll horizontally on small screens */
+  .chart-dispatchers { overflow-x: auto; }
+  .dash-table { min-width: 520px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -703,7 +707,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
@@ -759,7 +762,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 01 MARKET -->
 <section id="market">
   <div class="wrap">
     <div class="reveal"><div class="section-label"><span class="num">01</span> The market</div></div>
@@ -772,7 +774,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <p><strong>You can't see the shift from the driver's seat. You need someone reading the numbers for you.</strong></p>
         </div>
       </div>
-
       <div class="reveal">
         <div class="market-data">
           <div class="market-block">
@@ -802,7 +803,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 02 REPORTS -->
 <section id="reports">
   <div class="wrap">
     <div class="reveal">
@@ -812,7 +812,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <p>Every report is written by a named analyst, reviewed by the team, and delivered the way you actually consume information — as a written text digest, as a presentation deck, or as a live call where we walk you through it. You pick the format per report. Mix and match.</p>
       </div>
     </div>
-
     <div class="reports-grid">
       <div class="report-card reveal">
         <div class="report-tag"><span>Daily</span><span class="cadence">07:00 AM</span></div>
@@ -824,7 +823,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <li>Push notification when something looks off</li>
         </ul>
       </div>
-
       <div class="report-card reveal">
         <div class="report-tag"><span>Weekly</span><span class="cadence">Mon · 07:00 AM</span></div>
         <h3>The deep-dive</h3>
@@ -836,7 +834,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <li>Top 3 opportunities with one action each</li>
         </ul>
       </div>
-
       <div class="report-card reveal">
         <div class="report-tag"><span>Monthly</span><span class="cadence">1st · 09:00 AM</span></div>
         <h3>The strategy review</h3>
@@ -852,7 +849,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 03 DEMO -->
 <section id="demo">
   <div class="wrap">
     <div class="reveal">
@@ -862,23 +858,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <p>This is a real interactive sample of what subscribers receive. All data is anonymized — no real clients or jobs. Switch the range, click a bar, hover any metric.</p>
       </div>
     </div>
-
-    <!--
-      REAL POWER BI EMBED — place this inside the dashboard section instead of the HTML mock:
-
-      <div style="position:relative; width:100%; padding-top:56.25%; border:1px solid #26262a; border-radius:12px; overflow:hidden;">
-        <iframe
-          title="WrenchMetrics sample report"
-          width="100%" height="100%"
-          src="https://app.powerbi.com/view?r=YOUR_PUBLISH_TO_WEB_ID"
-          frameborder="0" allowfullscreen="true"
-          style="position:absolute; top:0; left:0; width:100%; height:100%;">
-        </iframe>
-      </div>
-
-      Steps: in Power BI Service → File → Embed report → Publish to web → get iframe URL → paste above.
-      Note: "Publish to web" reports are public and read-only. For a gated embed, use Power BI Embedded (Azure).
-    -->
 
     <div class="dash reveal">
       <div class="dash-topbar">
@@ -1009,7 +988,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 04 TEAM -->
 <section class="team">
   <div class="wrap">
     <div class="reveal"><div class="section-label"><span class="num">04</span> The team</div></div>
@@ -1046,7 +1024,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 05 PRICING -->
 <section id="pricing">
   <div class="wrap">
     <div class="reveal"><div class="section-label"><span class="num">05</span> Pricing</div></div>
@@ -1081,7 +1058,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 06 CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="reveal"><div class="section-label"><span class="num">06</span> Get in touch</div></div>
@@ -1160,7 +1136,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
 </footer>
 
 <script>
-/* ============ BASE SITE ============ */
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -1334,10 +1309,10 @@ function renderKPIs() {
     }
 
     let display;
-    if (key === 'revenue')       display = fmtMoney(value);
+    if (key === 'revenue')         display = fmtMoney(value);
     else if (key === 'conversion') display = fmtPct(value);
-    else if (key === 'roi')      display = fmtROI(value);
-    else                         display = fmtCount(value);
+    else if (key === 'roi')        display = fmtROI(value);
+    else                           display = fmtCount(value);
 
     el.querySelector('.kpi-value').textContent = display;
 
@@ -1479,7 +1454,9 @@ function renderChannels() {
 function renderDispatchers() {
   const d = CHART[DS.range].dispatchers;
   const m = REGION_MULT[DS.region];
-  document.getElementById('dispatchBody').innerHTML = d.map(row => {
+  const tbody = document.getElementById('dispatchBody');
+
+  const rows = d.map(row => {
     const conv = Math.round(row.bookings / row.calls * 100);
     return `
       <tr>
@@ -1491,6 +1468,21 @@ function renderDispatchers() {
       </tr>
     `;
   }).join('');
+
+  const totalCalls  = d.reduce((s, r) => s + r.calls, 0);
+  const totalBooked = d.reduce((s, r) => s + r.bookings, 0);
+  const totalRev    = d.reduce((s, r) => s + r.revenue, 0);
+  const teamConv    = Math.round(totalBooked / totalCalls * 100);
+
+  tbody.innerHTML = rows + `
+    <tr class="team-total">
+      <td>Team total</td>
+      <td>${Math.round(totalCalls * m)}</td>
+      <td>${Math.round(totalBooked * m)}</td>
+      <td>${teamConv}%</td>
+      <td>${fmtMoney(totalRev * m)}</td>
+    </tr>
+  `;
 }
 
 function renderDashboard() {
@@ -1502,7 +1494,6 @@ function renderDashboard() {
   renderDispatchers();
 }
 
-/* filter chips */
 document.querySelectorAll('[data-range]').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
@@ -1520,7 +1511,6 @@ document.querySelectorAll('[data-region]').forEach(btn => {
   });
 });
 
-/* tech bar click (delegated) */
 document.getElementById('techBars').addEventListener('click', (e) => {
   const row = e.target.closest('.hbar-row');
   if (!row) return;
@@ -1530,7 +1520,6 @@ document.getElementById('techBars').addEventListener('click', (e) => {
   renderKPIs();
 });
 
-/* clear filter */
 document.getElementById('clearFilter').addEventListener('click', () => {
   DS.activeTech = null;
   renderTechBars();
