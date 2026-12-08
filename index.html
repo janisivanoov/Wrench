@@ -366,7 +366,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   color: var(--muted);
 }
 
-/* dispatcher card spans both columns (removes the empty column) */
 .chart-dispatchers {
   grid-column: 1 / -1;
 }
@@ -487,7 +486,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .dash-table tbody tr:last-child td { border-bottom: none; }
 .dash-table tbody tr:hover td { background: var(--bg-3); }
 
-/* team total row */
 .dash-table tr.team-total td {
   border-top: 1px solid var(--line-2);
   border-bottom: none;
@@ -682,7 +680,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .donut-wrap { flex-direction: column; align-items: flex-start; }
   .hbar-row { grid-template-columns: 60px 1fr auto; }
 
-  /* allow the dispatcher table to scroll horizontally on small screens */
   .chart-dispatchers { overflow-x: auto; }
   .dash-table { min-width: 520px; }
 }
@@ -830,6 +827,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <ul class="report-list">
           <li>Tech-by-tech utilization and revenue per call</li>
           <li>Job margin by category: fridge, oven, HVAC</li>
+          <li>Competitor ad activity in your metro</li>
           <li>Top 3 opportunities with one action each</li>
         </ul>
       </div>
@@ -1063,8 +1061,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
     <div class="contact-grid">
       <div class="reveal">
         <h2>Let's talk.</h2>
-        <p>Tell us a bit about your business and what's not adding up. We'll reply within one business day to walk you through how we'd approach it — what we'd look at first, and what the first Monday report would probably flag.</p>
-        <p>If it's a fit, we start Monday. If it's not, we part as friends — no pitch, no follow-ups.</p>
+        <p>Tell us a little about your business, your goals, and what you'd like to understand better.</p>
+        <p>We'll arrange an introductory call with our analytics team to learn about your business, discuss your priorities, and show you how our industry-specific analytics approach could support your company's growth.</p>
+        <p>No pressure, no commitment — just a conversation about your business and what better data insights could make possible.</p>
+        <p>Prefer to start with a message? Leave us a few details, and Svetlana will get back to you within one business day.</p>
 
         <div class="email-block">
           <div class="email-label">Or write to us directly</div>
@@ -1106,12 +1106,19 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
             <textarea id="message" rows="3" placeholder="We think our refrigerator jobs are under-priced but we haven't confirmed it."></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="justify-content: center;">Send message →</button>
+          
+          <!-- Новый блок с кнопкой Cal.com -->
+          <div style="text-align: center; margin-top: 4px;">
+            <span style="font-family: var(--mono); font-size: 0.75rem; color: var(--muted); display: block; margin-bottom: 12px;">or</span>
+            <a href="https://cal.com/wrench-metrics/15min" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="justify-content: center; width: 100%;">Book an introductory call</a>
+          </div>
+
         </form>
 
         <div class="form-success" id="formSuccess">
           <div class="check">✓ Message sent</div>
           <h3>We'll be in touch.</h3>
-          <p>Expect a reply within one business day. If you want to skip the wait, email us directly at <a href="mailto:support@wrenchmetrics.com">support@wrenchmetrics.com</a>.</p>
+          <p>Expect a reply within one business day. If you want to skip the wait, email us directly at <a href="mailto:support@wrenchmetrics.com">support@wrenchmetrics.com</a> or <a href="https://cal.com/wrench-metrics/15min" target="_blank" rel="noopener noreferrer">book a call</a>.</p>
         </div>
       </div>
     </div>
