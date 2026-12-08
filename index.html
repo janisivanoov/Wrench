@@ -158,6 +158,23 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 .preview-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
 .preview-url { margin-left: 12px; font-family: var(--mono); font-size: 0.6875rem; color: var(--dim); }
 .preview-body { padding: 24px 22px; }
+
+/* delivery format tabs (mock UI in preview) */
+.preview-formats {
+  display: inline-flex; gap: 2px; margin-bottom: 20px;
+  padding: 3px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.format-tab {
+  font-family: var(--mono); font-size: 0.6875rem;
+  padding: 5px 12px; border-radius: 4px;
+  color: var(--muted); cursor: default;
+  transition: color 0.2s, background 0.2s;
+}
+.format-tab.active {
+  background: var(--bg-3); color: var(--text);
+}
+
 .preview-meta {
   font-family: var(--mono); font-size: 0.625rem;
   letter-spacing: 0.1em; color: var(--accent);
@@ -454,6 +471,12 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <span class="preview-url">wrenchmetrics.com/reports/week-42</span>
         </div>
         <div class="preview-body">
+          <div class="preview-formats">
+            <span class="format-tab active">Text</span>
+            <span class="format-tab">Deck</span>
+            <span class="format-tab">Call</span>
+          </div>
+
           <div class="preview-meta">Weekly digest · Week 42</div>
           <div class="preview-client">Smith Appliance Repair</div>
           <div class="preview-context">Austin, TX · 14 service calls · 6 techs</div>
@@ -531,10 +554,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
 <section id="reports">
   <div class="wrap">
     <div class="reveal">
-      <div class="section-label"><span class="num">02</span> What lands in your inbox</div>
+      <div class="section-label"><span class="num">02</span> How we deliver</div>
       <div class="section-head">
-        <h2>Three reports. One team. No black boxes.</h2>
-        <p>Every report is written by a named analyst, reviewed by the team, and sent with a clear list of actions. No dashboard to log into. No PDF to decipher.</p>
+        <h2>Three reports. One team. Three ways to receive them.</h2>
+        <p>Every report is written by a named analyst, reviewed by the team, and delivered the way you actually consume information — as a written text digest, as a presentation deck, or as a live call where we walk you through it. You pick the format per report. Mix and match.</p>
       </div>
     </div>
 
@@ -542,7 +565,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <div class="report-card reveal">
         <div class="report-tag"><span>Daily</span><span class="cadence">07:00 AM</span></div>
         <h3>The dashboard</h3>
-        <p>Refreshed every morning. The basics, plus yesterday's anomalies.</p>
+        <p>Refreshed every morning. The basics, plus yesterday's anomalies. Always as a written digest — quick to skim.</p>
         <ul class="report-list">
           <li>Service calls, avg ticket, close rate, callbacks</li>
           <li>Anomaly flags: pricing, cancellations, tech performance</li>
@@ -553,7 +576,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <div class="report-card reveal">
         <div class="report-tag"><span>Weekly</span><span class="cadence">Mon · 07:00 AM</span></div>
         <h3>The deep-dive</h3>
-        <p>Lands in your inbox Monday morning. The report you'll actually read.</p>
+        <p>The report you actually read. Delivered Monday morning as text or a deck, or walked through on a short call.</p>
         <ul class="report-list">
           <li>Tech-by-tech utilization and revenue per call</li>
           <li>Job margin by category: fridge, oven, HVAC</li>
@@ -565,7 +588,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <div class="report-card reveal">
         <div class="report-tag"><span>Monthly</span><span class="cadence">1st · 09:00 AM</span></div>
         <h3>The strategy review</h3>
-        <p>The month in full. Trend lines, not snapshots.</p>
+        <p>The month in full. Trend lines, not snapshots. Usually a live call with a deck you can share with partners.</p>
         <ul class="report-list">
           <li>Revenue decomposition, LTV, churn by segment</li>
           <li>Pricing recommendations vs local comps</li>
@@ -637,7 +660,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <div class="reveal">
         <ul class="price-features">
           <li>Daily dashboard access</li>
-          <li>Weekly deep-dive report — every Monday</li>
+          <li>Weekly deep-dive — every Monday, in text / deck / call</li>
           <li>Monthly strategic review with trend analysis</li>
           <li>Weekly, monthly, and annual calls with the team</li>
           <li>Direct Slack or email line to your analyst</li>
