@@ -309,7 +309,42 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .contact h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
 .contact p { color: var(--muted); font-size: 1.0625rem; line-height: 1.65; margin-bottom: 16px; }
-.contact-meta { margin-top: 32px; font-family: var(--mono); font-size: 0.75rem; color: var(--dim); line-height: 1.8; }
+
+.email-block {
+  margin-top: 32px;
+  padding: 20px 22px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.email-label {
+  font-family: var(--mono); font-size: 0.625rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.email-link {
+  font-family: var(--display); font-weight: 600;
+  font-size: 1.0625rem; color: var(--text);
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: color 0.2s;
+}
+.email-link:hover { color: var(--accent); }
+.email-link svg {
+  width: 14px; height: 14px;
+  opacity: 0.6;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.email-link:hover svg { opacity: 1; transform: translate(2px, -2px); }
+.email-note {
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--dim); margin-top: 10px;
+}
+
+.contact-meta {
+  margin-top: 24px;
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--dim); line-height: 1.8;
+}
 form { display: flex; flex-direction: column; gap: 18px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label {
@@ -336,6 +371,7 @@ form { display: flex; flex-direction: column; gap: 18px; }
 }
 .form-success h3 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 8px; }
 .form-success p { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
+.form-success a { color: var(--accent); }
 
 /* FOOTER */
 footer { border-top: 1px solid var(--line); padding: 40px 0; }
@@ -343,8 +379,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   display: flex; justify-content: space-between; align-items: center;
   gap: 24px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted);
 }
-.foot-links { display: flex; gap: 24px; }
+.foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
 .foot-links a:hover { color: var(--text); }
+.foot-email {
+  font-family: var(--mono); font-size: 0.75rem;
+  transition: color 0.2s;
+}
+.foot-email:hover { color: var(--accent); }
 
 /* RESPONSIVE */
 @media (max-width: 960px) {
@@ -362,6 +403,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .nav-inner { padding: 16px 20px; }
   .preview-metrics { grid-template-columns: 1fr; gap: 10px; }
   .pm-value { font-size: 1rem; }
+  .foot { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -379,7 +421,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <a href="#reports">Reports</a>
       <a href="#pricing">Pricing</a>
     </div>
-    <a href="#contact" class="nav-cta">Get a sample</a>
+    <a href="#contact" class="nav-cta">Contact us</a>
   </div>
 </nav>
 
@@ -392,7 +434,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <h1>A Monday morning report that tells you which jobs are losing you money.</h1>
         <p>WrenchMetrics reads your daily numbers and sends you a report every Monday — written by a team, priced like a subscription, not a headcount.</p>
         <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Get a sample report</a>
+          <a href="#contact" class="btn btn-primary">Talk to us</a>
           <a href="#reports" class="btn btn-ghost">See the reports →</a>
         </div>
         <div class="hero-meta">$1,500/month · no contract · cancel anytime</div>
@@ -596,7 +638,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <li>No contract, no setup fee, cancel anytime</li>
         </ul>
         <div class="price-cta">
-          <a href="#contact" class="btn btn-primary">Start with a sample report →</a>
+          <a href="#contact" class="btn btn-primary">Talk to us →</a>
         </div>
       </div>
     </div>
@@ -606,15 +648,27 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
 <!-- 05 CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="reveal"><div class="section-label"><span class="num">05</span> Get started</div></div>
+    <div class="reveal"><div class="section-label"><span class="num">05</span> Get in touch</div></div>
     <div class="contact-grid">
       <div class="reveal">
-        <h2>Start with a sample.</h2>
-        <p>Send us your business name and email. We'll build a sample weekly report from your public data — no commitment, no contract, no sales call unless you want one.</p>
-        <p>If it's useful, you subscribe. If it's not, we part as friends and you keep the sample.</p>
+        <h2>Let's talk.</h2>
+        <p>Tell us a bit about your business and what's not adding up. We'll reply within one business day to walk you through how we'd approach it — what we'd look at first, and what the first Monday report would probably flag.</p>
+        <p>If it's a fit, we start Monday. If it's not, we part as friends — no pitch, no follow-ups.</p>
+
+        <div class="email-block">
+          <div class="email-label">Or write to us directly</div>
+          <a href="mailto:support@wrenchmetrics.com" class="email-link">
+            support@wrenchmetrics.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7M17 7H7M17 7v10"/>
+            </svg>
+          </a>
+          <div class="email-note">Replies from a real analyst, not a bot</div>
+        </div>
+
         <div class="contact-meta">
           Response time: within one business day<br>
-          Replies from: a real analyst, not a bot
+          No sales calls unless you ask
         </div>
       </div>
 
@@ -640,13 +694,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
             <label for="message">What do you want us to look at?</label>
             <textarea id="message" rows="3" placeholder="We think our refrigerator jobs are under-priced but we haven't confirmed it."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary" style="justify-content: center;">Request a sample report →</button>
+          <button type="submit" class="btn btn-primary" style="justify-content: center;">Send message →</button>
         </form>
 
         <div class="form-success" id="formSuccess">
-          <div class="check">✓ Request received</div>
+          <div class="check">✓ Message sent</div>
           <h3>We'll be in touch.</h3>
-          <p>Expect a reply from one of our analysts within one business day. If you want to skip the wait, reply to the confirmation email with your website URL.</p>
+          <p>Expect a reply within one business day. If you want to skip the wait, email us directly at <a href="mailto:support@wrenchmetrics.com">support@wrenchmetrics.com</a>.</p>
         </div>
       </div>
     </div>
@@ -662,7 +716,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
       <a href="#market">The market</a>
       <a href="#reports">Reports</a>
       <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
+      <a href="mailto:support@wrenchmetrics.com" class="foot-email">support@wrenchmetrics.com</a>
     </div>
     <div>© <span id="year"></span> WrenchMetrics</div>
   </div>
