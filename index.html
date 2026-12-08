@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WrenchMetrics — A Monday morning report for your appliance repair business</title>
+<meta name="description" content="Subscription analytics for appliance repair and HVAC owners. A team of analysts delivers a Monday-morning report on where your margin is going. $1,500/month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0b;
+  --bg-2: #0e0e10;
+  --bg-3: #141417;
+  --text: #e8e6e1;
+  --muted: #8a8a85;
+  --dim: #55554f;
+  --line: #1a1a1c;
+  --line-2: #26262a;
+  --accent: #ff6b1a;
+  --accent-soft: #ff9a5c;
+  --green: #6b9e5c;
+  --red: #c94a4a;
+  --display: 'Instrument Sans', -apple-system, sans-serif;
+  --body: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --maxw: 1180px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 0%, transparent 70%);
+}
+
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent); color: #fff; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,11,0.72);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding: 18px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.logo {
+  font-family: var(--display); font-weight: 700; font-size: 1rem;
+  letter-spacing: -0.01em;
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-mark {
+  width: 22px; height: 22px; border-radius: 5px;
+  background: var(--accent);
+  display: grid; place-items: center;
+}
+.logo-mark::after {
+  content: ''; width: 8px; height: 8px;
+  background: var(--bg); border-radius: 1px;
+}
+.nav-links { display: flex; gap: 32px; font-size: 0.875rem; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: 0.8125rem; font-weight: 500;
+  padding: 9px 18px; border-radius: 6px;
+  background: var(--accent); color: #fff;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent-soft); }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--body); font-weight: 500; font-size: 0.9375rem;
+  padding: 14px 24px; border-radius: 6px; border: none; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-soft); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line-2); }
+.btn-ghost:hover { border-color: var(--muted); }
+
+/* WRAP */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+/* SECTION LABEL */
+.section-label {
+  font-family: var(--mono); font-size: 0.6875rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 40px; display: block;
+}
+.section-label .num { color: var(--accent); margin-right: 8px; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* HERO */
+.hero { padding: 160px 0 120px; position: relative; }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.hero-label {
+  font-family: var(--mono); font-size: 0.6875rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 28px;
+}
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 28px; }
+.hero p {
+  font-size: 1.0625rem; color: var(--muted);
+  max-width: 520px; margin-bottom: 36px; line-height: 1.65;
+}
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.hero-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); letter-spacing: 0.02em; }
+
+/* REPORT PREVIEW */
+.preview {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden;
+  font-size: 0.875rem;
+  box-shadow: 0 20px 80px -20px rgba(0,0,0,0.6);
+}
+.preview-chrome {
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 6px; background: var(--bg-3);
+}
+.preview-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.preview-url { margin-left: 12px; font-family: var(--mono); font-size: 0.6875rem; color: var(--dim); }
+.preview-body { padding: 24px 22px; }
+.preview-meta {
+  font-family: var(--mono); font-size: 0.625rem;
+  letter-spacing: 0.1em; color: var(--accent);
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.preview-client { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+.preview-context { font-size: 0.75rem; color: var(--muted); margin-bottom: 22px; }
+.preview-metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 14px; padding: 18px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.pm-label {
+  font-family: var(--mono); font-size: 0.625rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin-bottom: 4px;
+}
+.pm-value {
+  font-family: var(--display); font-weight: 600; font-size: 1.1rem;
+  display: flex; align-items: baseline; gap: 6px;
+}
+.delta { font-family: var(--mono); font-size: 0.6875rem; font-weight: 500; }
+.delta.up { color: var(--green); }
+.delta.down { color: var(--red); }
+
+.preview-issue {
+  padding: 14px 16px;
+  background: rgba(255,107,26,0.06);
+  border: 1px solid rgba(255,107,26,0.2);
+  border-radius: 6px;
+}
+.issue-label {
+  font-family: var(--mono); font-size: 0.625rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.issue-text { font-size: 0.8125rem; color: var(--text); line-height: 1.5; margin-bottom: 10px; }
+.issue-action { font-family: var(--mono); font-size: 0.6875rem; color: var(--muted); }
+
+/* SECTION BASE */
+section { padding: 120px 0; position: relative; z-index: 1; }
+.section-head { max-width: 720px; margin-bottom: 64px; }
+.section-head.tight { margin-bottom: 0; }
+.section-head h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 20px; }
+.section-head p { color: var(--muted); font-size: 1.0625rem; line-height: 1.65; }
+.section-head p + p { margin-top: 14px; }
+.section-head p strong { color: var(--text); font-weight: 500; }
+
+/* MARKET */
+.market-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+.market-data { font-family: var(--mono); font-size: 0.8125rem; }
+.market-block { padding: 20px 0; border-top: 1px solid var(--line); }
+.market-block:last-child { border-bottom: 1px solid var(--line); }
+.market-label {
+  font-size: 0.6875rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.market-value {
+  font-family: var(--display); font-weight: 600; font-size: 1.5rem;
+  letter-spacing: -0.01em; color: var(--text);
+}
+.market-viz { margin-top: 24px; }
+.viz-row {
+  display: grid; grid-template-columns: 44px 1fr auto;
+  align-items: center; gap: 16px; padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 0.8125rem;
+}
+.viz-row:last-child { border-bottom: none; }
+.viz-year { color: var(--muted); }
+.viz-bar-track { height: 6px; background: var(--bg-3); border-radius: 3px; overflow: hidden; }
+.viz-bar {
+  height: 100%; width: 0; background: var(--accent);
+  border-radius: 3px;
+  transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.viz-row:nth-child(1) .viz-bar { background: var(--dim); }
+.viz-value { color: var(--text); font-weight: 500; min-width: 48px; text-align: right; }
+.viz-note { margin-top: 20px; font-size: 0.75rem; color: var(--dim); font-family: var(--mono); }
+
+/* REPORTS */
+.reports-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.report-card {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 28px 26px;
+  transition: border-color 0.3s;
+}
+.report-card:hover { border-color: var(--line-2); }
+.report-tag {
+  font-family: var(--mono); font-size: 0.625rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.report-tag .cadence { color: var(--dim); }
+.report-card h3 {
+  font-family: var(--display); font-size: 1.125rem; font-weight: 600;
+  margin-bottom: 10px; letter-spacing: -0.01em;
+}
+.report-card p { color: var(--muted); font-size: 0.875rem; line-height: 1.55; margin-bottom: 18px; }
+.report-list { list-style: none; border-top: 1px solid var(--line); padding-top: 16px; }
+.report-list li {
+  font-size: 0.8125rem; color: var(--text);
+  padding: 7px 0 7px 16px; position: relative; line-height: 1.5;
+}
+.report-list li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+
+/* TEAM */
+.team { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.team h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
+.team p { color: var(--muted); font-size: 1.0625rem; line-height: 1.65; margin-bottom: 16px; }
+.team p strong { color: var(--text); font-weight: 500; }
+.team-roles { display: flex; flex-direction: column; gap: 0; }
+.role {
+  display: grid; grid-template-columns: 24px 1fr;
+  gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line);
+}
+.role:first-child { border-top: 1px solid var(--line); }
+.role-num { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); padding-top: 2px; }
+.role-name { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+.role-desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+
+/* PRICING */
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.price-display { padding-top: 8px; }
+.price-number {
+  font-family: var(--display); font-weight: 700; font-size: 4rem;
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: 8px;
+}
+.price-period { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); margin-bottom: 28px; }
+.price-display p { color: var(--muted); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 28px; }
+.price-compare {
+  padding: 16px 18px; background: var(--bg-2);
+  border: 1px solid var(--line); border-radius: 6px;
+  font-size: 0.8125rem; color: var(--muted); line-height: 1.5;
+}
+.price-compare strong { color: var(--text); font-weight: 500; }
+.price-features { list-style: none; padding-top: 8px; }
+.price-features li {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem; align-items: flex-start;
+}
+.price-features li:first-child { border-top: 1px solid var(--line); }
+.price-features li::before {
+  content: '+'; font-family: var(--mono); color: var(--accent);
+  font-weight: 500; font-size: 0.875rem; flex-shrink: 0;
+}
+.price-cta { margin-top: 28px; }
+
+/* CONTACT */
+.contact { background: var(--bg-2); border-top: 1px solid var(--line); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
+.contact p { color: var(--muted); font-size: 1.0625rem; line-height: 1.65; margin-bottom: 16px; }
+.contact-meta { margin-top: 32px; font-family: var(--mono); font-size: 0.75rem; color: var(--dim); line-height: 1.8; }
+form { display: flex; flex-direction: column; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-family: var(--mono); font-size: 0.6875rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.field input, .field textarea {
+  background: var(--bg); border: 1px solid var(--line-2);
+  border-radius: 6px; padding: 12px 14px;
+  color: var(--text); font-family: var(--body); font-size: 0.9375rem;
+  transition: border-color 0.2s; resize: vertical;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+.field input::placeholder, .field textarea::placeholder { color: var(--dim); }
+.form-success {
+  display: none; padding: 40px 24px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; text-align: left;
+}
+.form-success.show { display: block; }
+.form-success .check {
+  font-family: var(--mono); color: var(--green);
+  font-size: 0.875rem; margin-bottom: 12px;
+}
+.form-success h3 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 8px; }
+.form-success p { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--line); padding: 40px 0; }
+.foot {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 24px; flex-wrap: wrap; font-size: 0.8125rem; color: var(--muted);
+}
+.foot-links { display: flex; gap: 24px; }
+.foot-links a:hover { color: var(--text); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .hero-grid, .market-grid, .team-grid, .pricing-grid, .contact-grid {
+    grid-template-columns: 1fr; gap: 48px;
+  }
+  .reports-grid { grid-template-columns: 1fr; }
+  .hero { padding: 120px 0 80px; }
+  section { padding: 80px 0; }
+  .nav-links { display: none; }
+  .price-number { font-size: 3rem; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .nav-inner { padding: 16px 20px; }
+  .preview-metrics { grid-template-columns: 1fr; gap: 10px; }
+  .pm-value { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark"></span>WrenchMetrics</a>
+    <div class="nav-links">
+      <a href="#market">The market</a>
+      <a href="#reports">Reports</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get a sample</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="hero-label">Appliance repair · HVAC · United States</div>
+        <h1>A Monday morning report that tells you which jobs are losing you money.</h1>
+        <p>WrenchMetrics reads your daily numbers and sends you a report every Monday — written by a team, priced like a subscription, not a headcount.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get a sample report</a>
+          <a href="#reports" class="btn btn-ghost">See the reports →</a>
+        </div>
+        <div class="hero-meta">$1,500/month · no contract · cancel anytime</div>
+      </div>
+
+      <div class="preview reveal">
+        <div class="preview-chrome">
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-url">wrenchmetrics.com/reports/week-42</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-meta">Weekly digest · Week 42</div>
+          <div class="preview-client">Smith Appliance Repair</div>
+          <div class="preview-context">Austin, TX · 14 service calls · 6 techs</div>
+
+          <div class="preview-metrics">
+            <div>
+              <div class="pm-label">Avg ticket</div>
+              <div class="pm-value">$284 <span class="delta up">+8.2%</span></div>
+            </div>
+            <div>
+              <div class="pm-label">Close rate</div>
+              <div class="pm-value">68% <span class="delta down">-3.1%</span></div>
+            </div>
+            <div>
+              <div class="pm-label">Callbacks</div>
+              <div class="pm-value">4.2% <span class="delta up">-1.8%</span></div>
+            </div>
+          </div>
+
+          <div class="preview-issue">
+            <div class="issue-label">⚠ Top issue this week</div>
+            <div class="issue-text">Refrigerator compressor jobs are priced 12% under market for your zip code. 3 quotes this week were 15–20% below the local average.</div>
+            <div class="issue-action">→ 3 line items flagged in your pricing sheet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 MARKET -->
+<section id="market">
+  <div class="wrap">
+    <div class="reveal"><div class="section-label"><span class="num">01</span> The market</div></div>
+    <div class="market-grid">
+      <div class="reveal">
+        <div class="section-head tight">
+          <h2>The repair market moved. Most shops are still pricing for 2019.</h2>
+          <p>The U.S. appliance repair and HVAC market is a $4.5–5.3 billion category, and repair's share of HVAC contractor revenue has climbed from 21.6% in 2021 to 31.3% in 2025.</p>
+          <p>The shops that re-price, re-staff, and re-focus around repair are the ones taking share. The ones that don't are watching their margin slide — without knowing which part of it is sliding.</p>
+          <p><strong>You can't see the shift from the driver's seat. You need someone reading the numbers for you.</strong></p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="market-data">
+          <div class="market-block">
+            <div class="market-label">U.S. market size</div>
+            <div class="market-value">$4.5–5.3B</div>
+          </div>
+          <div class="market-block">
+            <div class="market-label">Repair share of HVAC contractor revenue</div>
+            <div class="market-value">21.6% → 31.3%</div>
+            <div class="market-viz">
+              <div class="viz-row">
+                <span class="viz-year">2021</span>
+                <div class="viz-bar-track"><div class="viz-bar" data-w="69%"></div></div>
+                <span class="viz-value">21.6%</span>
+              </div>
+              <div class="viz-row">
+                <span class="viz-year">2025</span>
+                <div class="viz-bar-track"><div class="viz-bar" data-w="100%"></div></div>
+                <span class="viz-value">31.3%</span>
+              </div>
+            </div>
+            <div class="viz-note">↑ +9.7 pts in 4 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 REPORTS -->
+<section id="reports">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label"><span class="num">02</span> What lands in your inbox</div>
+      <div class="section-head">
+        <h2>Three reports. One team. No black boxes.</h2>
+        <p>Every report is written by a named analyst, reviewed by the team, and sent with a clear list of actions. No dashboard to log into. No PDF to decipher.</p>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card reveal">
+        <div class="report-tag"><span>Daily</span><span class="cadence">07:00 AM</span></div>
+        <h3>The dashboard</h3>
+        <p>Refreshed every morning. The basics, plus yesterday's anomalies.</p>
+        <ul class="report-list">
+          <li>Service calls, avg ticket, close rate, callbacks</li>
+          <li>Anomaly flags: pricing, cancellations, tech performance</li>
+          <li>Push notification when something looks off</li>
+        </ul>
+      </div>
+
+      <div class="report-card reveal">
+        <div class="report-tag"><span>Weekly</span><span class="cadence">Mon · 07:00 AM</span></div>
+        <h3>The deep-dive</h3>
+        <p>Lands in your inbox Monday morning. The report you'll actually read.</p>
+        <ul class="report-list">
+          <li>Tech-by-tech utilization and revenue per call</li>
+          <li>Job margin by category: fridge, oven, HVAC</li>
+          <li>Competitor ad activity in your metro</li>
+          <li>Top 3 opportunities with one action each</li>
+        </ul>
+      </div>
+
+      <div class="report-card reveal">
+        <div class="report-tag"><span>Monthly</span><span class="cadence">1st · 09:00 AM</span></div>
+        <h3>The strategy review</h3>
+        <p>The month in full. Trend lines, not snapshots.</p>
+        <ul class="report-list">
+          <li>Revenue decomposition, LTV, churn by segment</li>
+          <li>Pricing recommendations vs local comps</li>
+          <li>Capacity and hiring outlook</li>
+          <li>60-minute call with the team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TEAM -->
+<section class="team">
+  <div class="wrap">
+    <div class="reveal"><div class="section-label"><span class="num">03</span> The team</div></div>
+    <div class="team-grid">
+      <div class="reveal">
+        <h2>You're not hiring one analyst. You're hiring a team.</h2>
+        <p>A single in-house analyst runs <strong>$2,000+/month</strong>, has no appliance repair background, and takes vacation. Our team is three people, and the whole team signs off on every report before it ships.</p>
+        <p>If one of us is out, your Monday report still lands. <strong>That's the point.</strong></p>
+      </div>
+
+      <div class="team-roles reveal">
+        <div class="role">
+          <div class="role-num">01</div>
+          <div>
+            <div class="role-name">Industry analyst</div>
+            <div class="role-desc">Background in appliance repair and HVAC operations. Reads your data the way an owner would.</div>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-num">02</div>
+          <div>
+            <div class="role-name">Data engineer</div>
+            <div class="role-desc">Builds and maintains the pipeline. Ensures clean input, accurate output, and no surprises.</div>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-num">03</div>
+          <div>
+            <div class="role-name">Senior strategist</div>
+            <div class="role-desc">Reviews every report before it ships. Turns findings into a short action list you can act on.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="reveal"><div class="section-label"><span class="num">04</span> Pricing</div></div>
+    <div class="pricing-grid">
+      <div class="reveal">
+        <div class="section-head tight" style="margin-bottom: 40px;">
+          <h2>One subscription. Everything included.</h2>
+        </div>
+        <div class="price-display">
+          <div class="price-number">$1,500</div>
+          <div class="price-period">per month · cancel anytime</div>
+          <p>No setup fee. No per-report fee. No contract. Cancel whenever you want, and keep everything we've sent you.</p>
+          <div class="price-compare">
+            <strong>In-house analyst:</strong> $2,000+/mo · no industry background · no backup · takes PTO.
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <ul class="price-features">
+          <li>Daily dashboard access</li>
+          <li>Weekly deep-dive report — every Monday</li>
+          <li>Monthly strategic review with trend analysis</li>
+          <li>Weekly, monthly, and annual calls with the team</li>
+          <li>Direct Slack or email line to your analyst</li>
+          <li>No contract, no setup fee, cancel anytime</li>
+        </ul>
+        <div class="price-cta">
+          <a href="#contact" class="btn btn-primary">Start with a sample report →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal"><div class="section-label"><span class="num">05</span> Get started</div></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2>Start with a sample.</h2>
+        <p>Send us your business name and email. We'll build a sample weekly report from your public data — no commitment, no contract, no sales call unless you want one.</p>
+        <p>If it's useful, you subscribe. If it's not, we part as friends and you keep the sample.</p>
+        <div class="contact-meta">
+          Response time: within one business day<br>
+          Replies from: a real analyst, not a bot
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="John Smith" required>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" type="email" placeholder="john@smithappliance.com" required>
+          </div>
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" type="text" placeholder="Smith Appliance Repair" required>
+          </div>
+          <div class="field">
+            <label for="website">Website (optional)</label>
+            <input id="website" type="url" placeholder="smithappliance.com">
+          </div>
+          <div class="field">
+            <label for="message">What do you want us to look at?</label>
+            <textarea id="message" rows="3" placeholder="We think our refrigerator jobs are under-priced but we haven't confirmed it."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center;">Request a sample report →</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check">✓ Request received</div>
+          <h3>We'll be in touch.</h3>
+          <p>Expect a reply from one of our analysts within one business day. If you want to skip the wait, reply to the confirmation email with your website URL.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo" style="font-size: 0.9375rem;">
+      <span class="logo-mark" style="width: 18px; height: 18px;"></span>WrenchMetrics
+    </a>
+    <div class="foot-links">
+      <a href="#market">The market</a>
+      <a href="#reports">Reports</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>© <span id="year"></span> WrenchMetrics</div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.style.width = en.target.dataset.w; barIO.unobserve(en.target); }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.viz-bar').forEach(el => barIO.observe(el));
+
+const form = document.getElementById('contactForm');
+const success = document.getElementById('formSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  // Подключите сюда Formspree / EmailJS / свой endpoint
+  form.style.display = 'none';
+  success.classList.add('show');
+});
+</script>
+</body>
+</html>
