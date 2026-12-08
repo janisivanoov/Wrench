@@ -6,7 +6,6 @@
 <title>WrenchMetrics — A Monday morning report for your appliance repair business</title>
 <meta name="description" content="Subscription analytics for appliance repair and HVAC owners. A team of analysts delivers a Monday-morning report on where your margin is going. $1,500/month.">
 
-<!-- Favicon: orange rounded square with dark inner square -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6b1a'/%3E%3Crect x='10.2' y='10.2' width='11.6' height='11.6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff6b1a'/%3E%3Crect x='10.2' y='10.2' width='11.6' height='11.6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0a0a0b">
@@ -159,7 +158,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
 .preview-url { margin-left: 12px; font-family: var(--mono); font-size: 0.6875rem; color: var(--dim); }
 .preview-body { padding: 24px 22px; }
 
-/* delivery format tabs (mock UI in preview) */
 .preview-formats {
   display: inline-flex; gap: 2px; margin-bottom: 20px;
   padding: 3px; background: var(--bg); border: 1px solid var(--line);
@@ -169,11 +167,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
   font-family: var(--mono); font-size: 0.6875rem;
   padding: 5px 12px; border-radius: 4px;
   color: var(--muted); cursor: default;
-  transition: color 0.2s, background 0.2s;
 }
-.format-tab.active {
-  background: var(--bg-3); color: var(--text);
-}
+.format-tab.active { background: var(--bg-3); color: var(--text); }
 
 .preview-meta {
   font-family: var(--mono); font-size: 0.625rem;
@@ -283,6 +278,256 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 }
 .report-list li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
 
+/* ============ DEMO DASHBOARD ============ */
+.dash {
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.875rem;
+  box-shadow: 0 30px 90px -30px rgba(0,0,0,0.8);
+}
+
+.dash-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-3);
+  flex-wrap: wrap;
+}
+.dash-title {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--muted);
+}
+.dash-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.dash-filters { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.filter-group { display: flex; align-items: center; gap: 6px; }
+.filter-label {
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--dim); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-right: 4px;
+}
+.chip {
+  font-family: var(--mono); font-size: 0.6875rem;
+  padding: 5px 10px; border-radius: 4px;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--muted); cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { color: var(--text); border-color: var(--line-2); }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 1px; background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.kpi {
+  background: var(--bg-2);
+  padding: 16px 18px;
+  transition: background 0.2s;
+}
+.kpi:hover { background: var(--bg-3); }
+.kpi-label {
+  font-family: var(--mono); font-size: 0.625rem;
+  color: var(--muted); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.kpi-value {
+  font-family: var(--display); font-weight: 600;
+  font-size: 1.375rem; letter-spacing: -0.02em;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-delta {
+  font-family: var(--mono); font-size: 0.6875rem;
+  font-weight: 500;
+}
+.kpi-delta.up { color: var(--green); }
+.kpi-delta.down { color: var(--red); }
+
+.dash-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr;
+  gap: 1px; background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.dash-grid.even { grid-template-columns: 1fr 1fr; }
+.dash-grid:last-of-type { border-bottom: none; }
+
+.chart-card {
+  background: var(--bg-2);
+  padding: 20px;
+}
+.chart-head { margin-bottom: 16px; }
+.chart-title {
+  font-family: var(--display); font-weight: 600;
+  font-size: 0.9375rem; margin-bottom: 4px;
+}
+.chart-sub {
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+/* horizontal bars */
+.hbar { display: flex; flex-direction: column; gap: 6px; }
+.hbar-row {
+  display: grid; grid-template-columns: 72px 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 5px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.hbar-row:hover { background: var(--bg-3); }
+.hbar-row.active { background: rgba(255,107,26,0.1); }
+.hbar-row.active .hbar-label { color: var(--accent); }
+.hbar-row.active .hbar-fill { background: linear-gradient(90deg, #ff6b1a, #ff8c3a); box-shadow: 0 0 12px rgba(255,107,26,0.4); }
+
+.hbar-label {
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--muted); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.hbar-track {
+  height: 6px; background: var(--bg-3);
+  border-radius: 3px; overflow: hidden;
+}
+.hbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,107,26,0.7), rgba(255,154,92,0.5));
+  border-radius: 3px; width: 0;
+  transition: width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.2s;
+}
+.hbar-value {
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--text); text-align: right;
+  min-width: 60px;
+}
+
+/* donut */
+.donut-wrap {
+  display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.donut {
+  width: 140px; height: 140px; border-radius: 50%;
+  position: relative; flex-shrink: 0;
+  transition: background 0.4s;
+}
+.donut::after {
+  content: ''; position: absolute;
+  inset: 30%; border-radius: 50%;
+  background: var(--bg-2);
+}
+.donut-center {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.donut-center-value {
+  font-family: var(--display); font-weight: 700;
+  font-size: 1.5rem; letter-spacing: -0.02em;
+  color: var(--text); line-height: 1;
+}
+.donut-center-label {
+  font-family: var(--mono); font-size: 0.625rem;
+  color: var(--muted); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-top: 4px;
+}
+.donut-legend {
+  display: flex; flex-direction: column; gap: 7px;
+  flex: 1; min-width: 120px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.6875rem;
+}
+.legend-dot {
+  width: 8px; height: 8px; border-radius: 2px;
+  flex-shrink: 0;
+}
+.legend-label { color: var(--muted); flex: 1; }
+.legend-value { color: var(--text); }
+
+/* line chart */
+.line-chart {
+  width: 100%; height: auto;
+  display: block;
+}
+.line-legend {
+  display: flex; gap: 20px; margin-top: 10px;
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--muted);
+}
+.line-legend-item { display: flex; align-items: center; gap: 7px; }
+.line-legend-dot {
+  width: 10px; height: 2px; border-radius: 1px;
+}
+
+/* channels */
+.channels { display: flex; flex-direction: column; gap: 6px; }
+
+/* table */
+.dash-table {
+  width: 100%; border-collapse: collapse;
+  font-family: var(--mono); font-size: 0.75rem;
+}
+.dash-table th, .dash-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dash-table th {
+  font-weight: 500; color: var(--muted);
+  font-size: 0.625rem; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.dash-table td { color: var(--text); text-align: left; }
+.dash-table th:not(:first-child),
+.dash-table td:not(:first-child) { text-align: right; }
+.dash-table tbody tr:last-child td { border-bottom: none; }
+.dash-table tbody tr:hover td { background: var(--bg-3); }
+
+/* filter pill */
+.filter-pill {
+  display: none; align-items: center; gap: 8px;
+  padding: 6px 10px; margin-bottom: 12px;
+  background: rgba(255,107,26,0.1);
+  border: 1px solid rgba(255,107,26,0.3);
+  border-radius: 4px;
+  font-family: var(--mono); font-size: 0.6875rem;
+  color: var(--accent);
+  width: fit-content;
+}
+.filter-pill.show { display: inline-flex; }
+.filter-pill button {
+  background: none; border: none; color: var(--accent);
+  font-size: 1rem; cursor: pointer; padding: 0 4px;
+  line-height: 1;
+}
+.filter-pill button:hover { color: var(--accent-soft); }
+
+.dash-note {
+  margin-top: 20px;
+  font-family: var(--mono); font-size: 0.75rem;
+  color: var(--dim); text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; flex-wrap: wrap;
+}
+.dash-note::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent);
+}
+
 /* TEAM */
 .team { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
@@ -362,7 +607,6 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   font-family: var(--mono); font-size: 0.6875rem;
   color: var(--dim); margin-top: 10px;
 }
-
 .contact-meta {
   margin-top: 24px;
   font-family: var(--mono); font-size: 0.75rem;
@@ -420,6 +664,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   section { padding: 80px 0; }
   .nav-links { display: none; }
   .price-number { font-size: 3rem; }
+
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid .kpi:last-child { grid-column: span 2; }
+  .dash-grid, .dash-grid.even { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
@@ -427,6 +675,12 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .preview-metrics { grid-template-columns: 1fr; gap: 10px; }
   .pm-value { font-size: 1rem; }
   .foot { flex-direction: column; align-items: flex-start; }
+
+  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-grid .kpi:last-child { grid-column: span 1; }
+  .dash-filters { width: 100%; }
+  .donut-wrap { flex-direction: column; align-items: flex-start; }
+  .hbar-row { grid-template-columns: 60px 1fr auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -442,6 +696,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
     <div class="nav-links">
       <a href="#market">The market</a>
       <a href="#reports">Reports</a>
+      <a href="#demo">Demo</a>
       <a href="#pricing">Pricing</a>
     </div>
     <a href="#contact" class="nav-cta">Contact us</a>
@@ -476,11 +731,9 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
             <span class="format-tab">Deck</span>
             <span class="format-tab">Call</span>
           </div>
-
           <div class="preview-meta">Weekly digest · Week 42</div>
           <div class="preview-client">Smith Appliance Repair</div>
           <div class="preview-context">Austin, TX · 14 service calls · 6 techs</div>
-
           <div class="preview-metrics">
             <div>
               <div class="pm-label">Avg ticket</div>
@@ -495,7 +748,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
               <div class="pm-value">4.2% <span class="delta up">-1.8%</span></div>
             </div>
           </div>
-
           <div class="preview-issue">
             <div class="issue-label">⚠ Top issue this week</div>
             <div class="issue-text">Refrigerator compressor jobs are priced 12% under market for your zip code. 3 quotes this week were 15–20% below the local average.</div>
@@ -600,17 +852,173 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 03 TEAM -->
+<!-- 03 DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="section-label"><span class="num">03</span> See it in action</div>
+      <div class="section-head">
+        <h2>A live demo. Click anything.</h2>
+        <p>This is a real interactive sample of what subscribers receive. All data is anonymized — no real clients or jobs. Switch the range, click a bar, hover any metric.</p>
+      </div>
+    </div>
+
+    <!--
+      REAL POWER BI EMBED — place this inside the dashboard section instead of the HTML mock:
+
+      <div style="position:relative; width:100%; padding-top:56.25%; border:1px solid #26262a; border-radius:12px; overflow:hidden;">
+        <iframe
+          title="WrenchMetrics sample report"
+          width="100%" height="100%"
+          src="https://app.powerbi.com/view?r=YOUR_PUBLISH_TO_WEB_ID"
+          frameborder="0" allowfullscreen="true"
+          style="position:absolute; top:0; left:0; width:100%; height:100%;">
+        </iframe>
+      </div>
+
+      Steps: in Power BI Service → File → Embed report → Publish to web → get iframe URL → paste above.
+      Note: "Publish to web" reports are public and read-only. For a gated embed, use Power BI Embedded (Azure).
+    -->
+
+    <div class="dash reveal">
+      <div class="dash-topbar">
+        <div class="dash-title">
+          <span class="dash-dot"></span>
+          Weekly performance · anonymized sample
+        </div>
+        <div class="dash-filters">
+          <div class="filter-group">
+            <span class="filter-label">Range</span>
+            <button class="chip active" data-range="7d">7d</button>
+            <button class="chip" data-range="30d">30d</button>
+            <button class="chip" data-range="90d">90d</button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Region</span>
+            <button class="chip active" data-region="all">All</button>
+            <button class="chip" data-region="austin">Austin</button>
+            <button class="chip" data-region="dallas">Dallas</button>
+            <button class="chip" data-region="houston">Houston</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" data-kpi="revenue">
+          <div class="kpi-label">Technician revenue</div>
+          <div class="kpi-value">$47,280</div>
+          <div class="kpi-delta up">↑ 8.2%</div>
+        </div>
+        <div class="kpi" data-kpi="cancellations">
+          <div class="kpi-label">Cancellations</div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-delta up">↓ 12.4%</div>
+        </div>
+        <div class="kpi" data-kpi="rescheduled">
+          <div class="kpi-label">Rescheduled</div>
+          <div class="kpi-value">14</div>
+          <div class="kpi-delta up">↓ 5.1%</div>
+        </div>
+        <div class="kpi" data-kpi="conversion">
+          <div class="kpi-label">Dispatcher conversion</div>
+          <div class="kpi-value">68%</div>
+          <div class="kpi-delta up">↑ 3.2 pts</div>
+        </div>
+        <div class="kpi" data-kpi="roi">
+          <div class="kpi-label">Ad ROI</div>
+          <div class="kpi-value">3.4x</div>
+          <div class="kpi-delta up">↑ 0.4x</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="chart-card chart-revenue">
+          <div class="chart-head">
+            <div class="chart-title">Revenue by technician</div>
+            <div class="chart-sub">Click a bar to filter · click again to clear</div>
+          </div>
+          <div class="filter-pill" id="filterPill">
+            <span>Filtered: <strong id="filterName"></strong></span>
+            <button id="clearFilter" aria-label="Clear filter">×</button>
+          </div>
+          <div class="hbar" id="techBars"></div>
+        </div>
+
+        <div class="chart-card chart-reasons">
+          <div class="chart-head">
+            <div class="chart-title">Cancellation reasons</div>
+            <div class="chart-sub" id="reasonsSub">Share of 23 cancellations</div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut" id="donut">
+              <div class="donut-center">
+                <div class="donut-center-value" id="donutTotal">23</div>
+                <div class="donut-center-label">total</div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid even">
+        <div class="chart-card chart-trends">
+          <div class="chart-head">
+            <div class="chart-title">Cancellations &amp; reschedules</div>
+            <div class="chart-sub" id="trendSub">Last 30 days</div>
+          </div>
+          <svg class="line-chart" id="lineChart" viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+          <div class="line-legend">
+            <div class="line-legend-item"><span class="line-legend-dot" style="background:#c94a4a"></span>Cancellations</div>
+            <div class="line-legend-item"><span class="line-legend-dot" style="background:#ff6b1a"></span>Reschedules</div>
+          </div>
+        </div>
+
+        <div class="chart-card chart-channels">
+          <div class="chart-head">
+            <div class="chart-title">Ad ROI by channel</div>
+            <div class="chart-sub">Revenue per $1 spent</div>
+          </div>
+          <div class="hbar channels" id="channels"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="chart-card chart-dispatchers">
+          <div class="chart-head">
+            <div class="chart-title">Dispatcher performance</div>
+            <div class="chart-sub">Calls booked vs. total inbound</div>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Dispatcher</th>
+                <th>Calls</th>
+                <th>Booked</th>
+                <th>Conversion</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="dispatchBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-note reveal">Live HTML demo. Subscribers get the full report in Power BI — or receive it as text, deck, or call.</div>
+  </div>
+</section>
+
+<!-- 04 TEAM -->
 <section class="team">
   <div class="wrap">
-    <div class="reveal"><div class="section-label"><span class="num">03</span> The team</div></div>
+    <div class="reveal"><div class="section-label"><span class="num">04</span> The team</div></div>
     <div class="team-grid">
       <div class="reveal">
         <h2>You're not hiring one analyst. You're hiring a team.</h2>
         <p>A single in-house analyst runs <strong>$2,000+/month</strong>, has no appliance repair background, and takes vacation. Our team is three people, and the whole team signs off on every report before it ships.</p>
         <p>If one of us is out, your Monday report still lands. <strong>That's the point.</strong></p>
       </div>
-
       <div class="team-roles reveal">
         <div class="role">
           <div class="role-num">01</div>
@@ -638,10 +1046,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 04 PRICING -->
+<!-- 05 PRICING -->
 <section id="pricing">
   <div class="wrap">
-    <div class="reveal"><div class="section-label"><span class="num">04</span> Pricing</div></div>
+    <div class="reveal"><div class="section-label"><span class="num">05</span> Pricing</div></div>
     <div class="pricing-grid">
       <div class="reveal">
         <div class="section-head tight" style="margin-bottom: 40px;">
@@ -656,7 +1064,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           </div>
         </div>
       </div>
-
       <div class="reveal">
         <ul class="price-features">
           <li>Daily dashboard access</li>
@@ -674,10 +1081,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
   </div>
 </section>
 
-<!-- 05 CONTACT -->
+<!-- 06 CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <div class="reveal"><div class="section-label"><span class="num">05</span> Get in touch</div></div>
+    <div class="reveal"><div class="section-label"><span class="num">06</span> Get in touch</div></div>
     <div class="contact-grid">
       <div class="reveal">
         <h2>Let's talk.</h2>
@@ -744,6 +1151,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
     <div class="foot-links">
       <a href="#market">The market</a>
       <a href="#reports">Reports</a>
+      <a href="#demo">Demo</a>
       <a href="#pricing">Pricing</a>
       <a href="mailto:support@wrenchmetrics.com" class="foot-email">support@wrenchmetrics.com</a>
     </div>
@@ -752,6 +1160,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
 </footer>
 
 <script>
+/* ============ BASE SITE ============ */
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -774,10 +1183,361 @@ const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  // Подключите сюда Formspree / EmailJS / свой endpoint
   form.style.display = 'none';
   success.classList.add('show');
 });
+
+/* ============ DEMO DASHBOARD ============ */
+const DS = { range: '7d', region: 'all', activeTech: null };
+
+const KPI = {
+  '7d':  { revenue: 12400,  revenueDelta: 6.1,  cancellations: 8,  cancellationsDelta: -18.0, rescheduled: 3,  rescheduledDelta: -25.0, conversion: 71, conversionDelta: 4.2, roi: 3.6, roiDelta: 0.6 },
+  '30d': { revenue: 47280,  revenueDelta: 8.2,  cancellations: 23, cancellationsDelta: -12.4, rescheduled: 14, rescheduledDelta: -5.1,  conversion: 68, conversionDelta: 3.2, roi: 3.4, roiDelta: 0.4 },
+  '90d': { revenue: 138450, revenueDelta: 11.7, cancellations: 71, cancellationsDelta: -8.6,  rescheduled: 42, rescheduledDelta: -3.4,  conversion: 66, conversionDelta: 2.1, roi: 3.2, roiDelta: 0.2 }
+};
+
+const CHART = {
+  '7d': {
+    techs: [
+      { name: 'Mike R.',    value: 3400, calls: 12, rating: 4.8 },
+      { name: 'Sarah K.',   value: 2900, calls: 11, rating: 4.7 },
+      { name: 'Tom B.',     value: 2400, calls: 9,  rating: 4.6 },
+      { name: 'Jessica M.', value: 2100, calls: 8,  rating: 4.9 },
+      { name: 'Dave L.',    value: 1000, calls: 4,  rating: 4.4 },
+      { name: 'Alex P.',    value: 600,  calls: 2,  rating: 4.5 }
+    ],
+    reasons: [
+      { label: 'Parts unavailable',  value: 3 },
+      { label: 'Customer no-show',   value: 2 },
+      { label: 'Scheduling conflict',value: 1 },
+      { label: 'Weather',            value: 1 },
+      { label: 'Other',              value: 1 }
+    ],
+    channels: [
+      { name: 'Google Ads',  spend: 600,  roi: 4.1 },
+      { name: 'HomeAdvisor', spend: 450,  roi: 3.5 },
+      { name: 'Yelp',        spend: 225,  roi: 2.8 },
+      { name: 'Angi',        spend: 300,  roi: 2.3 },
+      { name: 'Facebook',    spend: 150,  roi: 1.9 }
+    ],
+    dispatchers: [
+      { name: 'Lisa T.',   calls: 36, bookings: 26, revenue: 4700 },
+      { name: 'Mark S.',   calls: 32, bookings: 22, revenue: 4100 },
+      { name: 'Nina P.',   calls: 29, bookings: 19, revenue: 3600 },
+      { name: 'Carlos R.', calls: 24, bookings: 14, revenue: 2900 }
+    ]
+  },
+  '30d': {
+    techs: [
+      { name: 'Mike R.',    value: 12400, calls: 47, rating: 4.8 },
+      { name: 'Sarah K.',   value: 10800, calls: 42, rating: 4.7 },
+      { name: 'Tom B.',     value: 9200,  calls: 38, rating: 4.6 },
+      { name: 'Jessica M.', value: 8100,  calls: 34, rating: 4.9 },
+      { name: 'Dave L.',    value: 6800,  calls: 29, rating: 4.4 },
+      { name: 'Alex P.',    value: 5400,  calls: 24, rating: 4.5 }
+    ],
+    reasons: [
+      { label: 'Parts unavailable',  value: 9 },
+      { label: 'Customer no-show',   value: 6 },
+      { label: 'Scheduling conflict',value: 4 },
+      { label: 'Weather',            value: 3 },
+      { label: 'Other',              value: 1 }
+    ],
+    channels: [
+      { name: 'Google Ads',  spend: 2400, roi: 4.2 },
+      { name: 'HomeAdvisor', spend: 1800, roi: 3.6 },
+      { name: 'Yelp',        spend: 900,  roi: 2.9 },
+      { name: 'Angi',        spend: 1200, roi: 2.4 },
+      { name: 'Facebook',    spend: 600,  roi: 1.8 }
+    ],
+    dispatchers: [
+      { name: 'Lisa T.',   calls: 142, bookings: 98, revenue: 18400 },
+      { name: 'Mark S.',   calls: 128, bookings: 84, revenue: 16200 },
+      { name: 'Nina P.',   calls: 115, bookings: 72, revenue: 13800 },
+      { name: 'Carlos R.', calls: 98,  bookings: 58, revenue: 11400 }
+    ]
+  },
+  '90d': {
+    techs: [
+      { name: 'Mike R.',    value: 36200, calls: 138, rating: 4.8 },
+      { name: 'Sarah K.',   value: 31800, calls: 124, rating: 4.7 },
+      { name: 'Tom B.',     value: 27400, calls: 112, rating: 4.6 },
+      { name: 'Jessica M.', value: 24100, calls: 102, rating: 4.9 },
+      { name: 'Dave L.',    value: 20100, calls: 86,  rating: 4.4 },
+      { name: 'Alex P.',    value: 15800, calls: 71,  rating: 4.5 }
+    ],
+    reasons: [
+      { label: 'Parts unavailable',  value: 27 },
+      { label: 'Customer no-show',   value: 17 },
+      { label: 'Scheduling conflict',value: 13 },
+      { label: 'Weather',            value: 9 },
+      { label: 'Other',              value: 5 }
+    ],
+    channels: [
+      { name: 'Google Ads',  spend: 7200, roi: 4.3 },
+      { name: 'HomeAdvisor', spend: 5400, roi: 3.7 },
+      { name: 'Yelp',        spend: 2700, roi: 3.0 },
+      { name: 'Angi',        spend: 3600, roi: 2.5 },
+      { name: 'Facebook',    spend: 1800, roi: 1.9 }
+    ],
+    dispatchers: [
+      { name: 'Lisa T.',   calls: 426, bookings: 298, revenue: 55200 },
+      { name: 'Mark S.',   calls: 384, bookings: 252, revenue: 48600 },
+      { name: 'Nina P.',   calls: 345, bookings: 216, revenue: 41400 },
+      { name: 'Carlos R.', calls: 294, bookings: 174, revenue: 34200 }
+    ]
+  }
+};
+
+const TREND = {
+  '7d':  { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], cancel: [2,1,2,1,1,1,0], resched: [1,1,0,1,0,0,0] },
+  '30d': { labels: ['W1','W2','W3','W4'],                        cancel: [8,6,5,4],         resched: [5,4,3,2] },
+  '90d': { labels: ['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'],
+           cancel: [8,7,6,6,5,6,5,4,4,5,4,4],
+           resched: [5,5,4,4,3,4,3,2,3,2,2,2] }
+};
+
+const TREND_LABEL = { '7d': 'Last 7 days', '30d': 'Last 30 days', '90d': 'Last 90 days' };
+const REASON_COLORS = ['#ff6b1a', '#c94a4a', '#ff9a5c', '#8a8a85', '#55554f'];
+const REGION_MULT = { all: 1, austin: 0.45, dallas: 0.35, houston: 0.2 };
+const SCALE_KEYS = ['revenue', 'cancellations', 'rescheduled'];
+
+function fmtMoney(n)  { return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtCount(n)  { return Math.round(n).toLocaleString('en-US'); }
+function fmtPct(n)    { return Math.round(n) + '%'; }
+function fmtROI(n)    { return n.toFixed(1) + 'x'; }
+function fmtDelta(cfg, d) {
+  const up = d > 0;
+  const arrow = up ? '↑' : '↓';
+  const abs = Math.abs(d).toFixed(1);
+  const unit = cfg.unit || '%';
+  const good = (cfg.goodDir === 'up' && up) || (cfg.goodDir === 'down' && !up);
+  return { text: arrow + ' ' + abs + (unit === 'pts' ? ' pts' : unit === 'x' ? 'x' : '%'), good };
+}
+
+function renderKPIs() {
+  const k = KPI[DS.range];
+  const m = REGION_MULT[DS.region];
+
+  document.querySelectorAll('[data-kpi]').forEach(el => {
+    const key = el.dataset.kpi;
+    const isFiltered = key === 'revenue' && DS.activeTech;
+    let value;
+
+    if (isFiltered) {
+      const tech = CHART[DS.range].techs.find(t => t.name === DS.activeTech);
+      value = tech.value * m;
+      el.querySelector('.kpi-label').textContent = 'Revenue · ' + tech.name;
+    } else {
+      value = SCALE_KEYS.includes(key) ? k[key] * m : k[key];
+      if (key === 'revenue') el.querySelector('.kpi-label').textContent = 'Technician revenue';
+    }
+
+    let display;
+    if (key === 'revenue')       display = fmtMoney(value);
+    else if (key === 'conversion') display = fmtPct(value);
+    else if (key === 'roi')      display = fmtROI(value);
+    else                         display = fmtCount(value);
+
+    el.querySelector('.kpi-value').textContent = display;
+
+    const cfg = {
+      revenue:      { goodDir: 'up',   unit: '%' },
+      cancellations:{ goodDir: 'down', unit: '%' },
+      rescheduled:  { goodDir: 'down', unit: '%' },
+      conversion:   { goodDir: 'up',   unit: 'pts' },
+      roi:          { goodDir: 'up',   unit: 'x' }
+    }[key];
+
+    const d = k[key + 'Delta'];
+    const { text, good } = fmtDelta(cfg, d);
+    const dEl = el.querySelector('.kpi-delta');
+    dEl.className = 'kpi-delta ' + (good ? 'up' : 'down');
+    dEl.textContent = text;
+  });
+}
+
+function renderTechBars() {
+  const techs = CHART[DS.range].techs;
+  const m = REGION_MULT[DS.region];
+  const max = Math.max(...techs.map(t => t.value));
+  const el = document.getElementById('techBars');
+
+  el.innerHTML = techs.map(t => {
+    const pct = (t.value / max) * 100;
+    const active = DS.activeTech === t.name ? ' active' : '';
+    const title = `${t.name} — ${fmtMoney(t.value * m)} · ${t.calls} calls · ★ ${t.rating}`;
+    return `
+      <div class="hbar-row${active}" data-tech="${t.name}" title="${title}">
+        <div class="hbar-label">${t.name}</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+        <div class="hbar-value">${fmtMoney(t.value * m)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const pill = document.getElementById('filterPill');
+  if (DS.activeTech) {
+    document.getElementById('filterName').textContent = DS.activeTech;
+    pill.classList.add('show');
+  } else {
+    pill.classList.remove('show');
+  }
+}
+
+function renderDonut() {
+  const reasons = CHART[DS.range].reasons;
+  const m = REGION_MULT[DS.region];
+  const total = reasons.reduce((s, r) => s + r.value, 0);
+
+  let acc = 0;
+  const stops = reasons.map((r, i) => {
+    const start = acc / total * 100;
+    acc += r.value;
+    const end = acc / total * 100;
+    return `${REASON_COLORS[i]} ${start}% ${end}%`;
+  });
+  document.getElementById('donut').style.background = `conic-gradient(${stops.join(', ')})`;
+  document.getElementById('donutTotal').textContent = Math.round(total * m);
+  document.getElementById('reasonsSub').textContent = 'Share of ' + Math.round(total * m) + ' cancellations';
+
+  document.getElementById('donutLegend').innerHTML = reasons.map((r, i) => {
+    const pct = Math.round(r.value / total * 100);
+    return `
+      <div class="legend-item">
+        <span class="legend-dot" style="background:${REASON_COLORS[i]}"></span>
+        <span class="legend-label">${r.label}</span>
+        <span class="legend-value">${pct}%</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderLineChart() {
+  const data = TREND[DS.range];
+  const svg = document.getElementById('lineChart');
+  const W = 600, H = 200, P = 30;
+  const max = Math.max(...data.cancel, ...data.resched, 1) + 2;
+  const n = data.labels.length;
+  const stepX = (W - P * 2) / Math.max(n - 1, 1);
+  const yScale = v => H - P - (v / max) * (H - P * 2);
+
+  let grid = '';
+  for (let i = 0; i <= 3; i++) {
+    const y = P + (H - P * 2) * i / 3;
+    grid += `<line x1="${P}" y1="${y}" x2="${W - P}" y2="${y}" stroke="#1a1a1c" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  }
+
+  const pathFrom = (arr) => arr.map((v, i) => {
+    const x = P + i * stepX;
+    const y = yScale(v);
+    return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ');
+
+  let dots = '';
+  data.cancel.forEach((v, i) => {
+    const x = P + i * stepX, y = yScale(v);
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#c94a4a"/>`;
+  });
+  data.resched.forEach((v, i) => {
+    const x = P + i * stepX, y = yScale(v);
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#ff6b1a"/>`;
+  });
+
+  let labels = '';
+  data.labels.forEach((l, i) => {
+    const x = P + i * stepX;
+    labels += `<text x="${x.toFixed(1)}" y="${H - 8}" fill="#55554f" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">${l}</text>`;
+  });
+
+  svg.innerHTML = `
+    ${grid}
+    <path d="${pathFrom(data.cancel)}"  fill="none" stroke="#c94a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="${pathFrom(data.resched)}" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    ${dots}
+    ${labels}
+  `;
+
+  document.getElementById('trendSub').textContent = TREND_LABEL[DS.range];
+}
+
+function renderChannels() {
+  const channels = CHART[DS.range].channels;
+  const max = Math.max(...channels.map(c => c.roi));
+  document.getElementById('channels').innerHTML = channels.map(c => {
+    const pct = (c.roi / max) * 100;
+    return `
+      <div class="hbar-row" style="cursor:default" title="${c.name} — $${c.spend.toLocaleString('en-US')} spend · ${c.roi.toFixed(1)}x ROI">
+        <div class="hbar-label">${c.name}</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+        <div class="hbar-value">${c.roi.toFixed(1)}x</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderDispatchers() {
+  const d = CHART[DS.range].dispatchers;
+  const m = REGION_MULT[DS.region];
+  document.getElementById('dispatchBody').innerHTML = d.map(row => {
+    const conv = Math.round(row.bookings / row.calls * 100);
+    return `
+      <tr>
+        <td>${row.name}</td>
+        <td>${Math.round(row.calls * m)}</td>
+        <td>${Math.round(row.bookings * m)}</td>
+        <td>${conv}%</td>
+        <td>${fmtMoney(row.revenue * m)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderDashboard() {
+  renderKPIs();
+  renderTechBars();
+  renderDonut();
+  renderLineChart();
+  renderChannels();
+  renderDispatchers();
+}
+
+/* filter chips */
+document.querySelectorAll('[data-range]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    DS.range = btn.dataset.range;
+    renderDashboard();
+  });
+});
+document.querySelectorAll('[data-region]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-region]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    DS.region = btn.dataset.region;
+    renderDashboard();
+  });
+});
+
+/* tech bar click (delegated) */
+document.getElementById('techBars').addEventListener('click', (e) => {
+  const row = e.target.closest('.hbar-row');
+  if (!row) return;
+  const name = row.dataset.tech;
+  DS.activeTech = (DS.activeTech === name) ? null : name;
+  renderTechBars();
+  renderKPIs();
+});
+
+/* clear filter */
+document.getElementById('clearFilter').addEventListener('click', () => {
+  DS.activeTech = null;
+  renderTechBars();
+  renderKPIs();
+});
+
+renderDashboard();
 </script>
 </body>
 </html>
