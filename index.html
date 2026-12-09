@@ -156,11 +156,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
   padding: 3px; background: var(--bg); border: 1px solid var(--line);
   border-radius: 6px;
 }
+
+/* Обновленные стили для вкладок */
 .format-tab {
   font-family: var(--mono); font-size: 0.6875rem;
   padding: 5px 12px; border-radius: 4px;
-  color: var(--muted); cursor: default;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  background: none;
+  border: none;
 }
+.format-tab:hover { color: var(--text); }
 .format-tab.active { background: var(--bg-3); color: var(--text); }
 
 .preview-meta {
@@ -737,12 +744,15 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <span class="preview-url">wrenchmetrics.com/reports/week-42</span>
         </div>
         <div class="preview-body">
+          
+          <!-- ИНТЕРАКТИВНЫЕ ВКЛАДКИ -->
           <div class="preview-formats">
-            <span class="format-tab active">Text</span>
-            <span class="format-tab">Deck</span>
-            <span class="format-tab">Call</span>
+            <button class="format-tab active" data-format="text">Text</button>
+            <button class="format-tab" data-format="deck">Deck</button>
+            <button class="format-tab" data-format="call">Call</button>
           </div>
-          <div class="preview-meta">Weekly digest · Human-reviewed</div>
+
+          <div class="preview-meta" id="previewMeta">Weekly digest · Human-reviewed</div>
           <div class="preview-client">Smith Appliance Repair</div>
           <div class="preview-context">Austin, TX · 14 service calls · 6 techs</div>
           <div class="preview-metrics">
@@ -1185,6 +1195,23 @@ const barIO = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll('.viz-bar').forEach(el => barIO.observe(el));
+
+// ============ INTERACTIVE PREVIEW TABS ============
+document.querySelectorAll('.format-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    // Переключаем активный класс
+    document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    
+    // Меняем текст превью, чтобы было видно, что интерфейс отреагировал
+    const meta = document.getElementById('previewMeta');
+    const format = tab.dataset.format;
+    
+    if (format === 'text') meta.textContent = 'Weekly digest · Human-reviewed';
+    if (format === 'deck') meta.textContent = 'Presentation deck · Human-reviewed';
+    if (format === 'call') meta.textContent = 'Live walkthrough · Human-led';
+  });
+});
 
 // ============ FORM SUBMISSION LOGIC ============
 const form = document.getElementById('contactForm');
