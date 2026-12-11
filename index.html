@@ -28,9 +28,7 @@
 <meta name="twitter:image" content="https://www.wrenchmetrics.com/twitter-image.jpg">
 
 <!-- ================= ФАВИКОНЫ ================= -->
-<!-- 1. Для современных браузеров (мгновенно работает на вкладке) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='%23ff6b1a' stroke='none' opacity='0.45'%3E%3Crect x='15' y='18' width='2.2' height='3' rx='0.6'/%3E%3Crect x='18' y='15.5' width='2.2' height='5.5' rx='0.6'/%3E%3Crect x='21' y='13' width='2.2' height='8' rx='0.6'/%3E%3C/g%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E">
-<!-- 2. Для поисковиков и старых браузеров (требует загрузки файла favicon.png на сервер) -->
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0b">
@@ -235,7 +233,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.05; l
   border-radius: 6px;
 }
 
-/* Обновленные стили для вкладок */
 .format-tab {
   font-family: var(--mono); font-size: 0.6875rem;
   padding: 5px 12px; border-radius: 4px;
@@ -616,6 +613,7 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   border-radius: 50%; background: var(--accent);
 }
 
+/* ============ TEAM & CERTIFICATIONS ============ */
 .team { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .team h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); margin-bottom: 24px; }
@@ -631,6 +629,41 @@ section { padding: 120px 0; position: relative; z-index: 1; }
 .role-name { font-family: var(--display); font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
 .role-desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
 
+/* Certificates block */
+.certifications {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.cert-label {
+  font-family: var(--mono); font-size: 0.6875rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 24px; display: block;
+}
+.cert-grid {
+  display: flex; flex-wrap: wrap; gap: 12px;
+}
+.cert-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.cert-item:hover { border-color: var(--accent); }
+.cert-icon {
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.cert-icon svg, .cert-icon img { width: 100%; height: 100%; object-fit: contain; }
+.cert-name {
+  font-family: var(--body); font-weight: 500;
+  font-size: 0.8125rem; color: var(--text);
+}
+
+/* ============ PRICING ACCORDION ============ */
 .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
 .price-display { padding-top: 8px; }
 .price-number {
@@ -645,17 +678,37 @@ section { padding: 120px 0; position: relative; z-index: 1; }
   font-size: 0.8125rem; color: var(--muted); line-height: 1.5;
 }
 .price-compare strong { color: var(--text); font-weight: 500; }
+
 .price-features { list-style: none; padding-top: 8px; }
-.price-features li {
-  display: flex; gap: 14px; padding: 14px 0;
+.feature-item {
   border-bottom: 1px solid var(--line);
-  font-size: 0.9375rem; align-items: flex-start;
 }
-.price-features li:first-child { border-top: 1px solid var(--line); }
-.price-features li::before {
-  content: '+'; font-family: var(--mono); color: var(--accent);
-  font-weight: 500; font-size: 0.875rem; flex-shrink: 0;
+.feature-item:first-child {
+  border-top: 1px solid var(--line);
 }
+.feature-header {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 18px 0; background: none; border: none;
+  color: var(--text); font-family: var(--body); font-size: 0.9375rem;
+  text-align: left; cursor: pointer; transition: color 0.2s;
+}
+.feature-header:hover { color: var(--accent-soft); }
+.feature-title { font-weight: 500; }
+.feature-icon {
+  font-family: var(--mono); color: var(--accent); font-size: 1.25rem;
+  transition: transform 0.3s ease; line-height: 1; padding-right: 4px;
+}
+.feature-header.active .feature-icon { transform: rotate(45deg); }
+
+.feature-content {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.feature-content p {
+  font-size: 0.875rem; color: var(--muted); padding-bottom: 20px; line-height: 1.6;
+  padding-right: 24px; margin: 0;
+}
+.feature-content.open { max-height: 200px; }
+
 .price-cta { margin-top: 28px; }
 
 .contact { background: var(--bg-2); border-top: 1px solid var(--line); }
@@ -823,7 +876,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         </div>
         <div class="preview-body">
           
-          <!-- ИНТЕРАКТИВНЫЕ ВКЛАДКИ -->
           <div class="preview-formats">
             <button class="format-tab active" data-format="text">Text</button>
             <button class="format-tab" data-format="deck">Deck</button>
@@ -916,6 +968,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <ul class="report-list">
           <li>Service calls, avg ticket, close rate, callbacks</li>
           <li>Anomaly flags: pricing, cancellations, tech performance</li>
+          <li>Daily revenue vs. your target</li>
+          <li>Real-time dispatch board snapshot</li>
         </ul>
       </div>
       <div class="report-card reveal">
@@ -926,6 +980,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
           <li>Tech-by-tech utilization and revenue per call</li>
           <li>Job margin by category: fridge, oven, HVAC</li>
           <li>Top 3 opportunities with one action each</li>
+          <li>Dispatcher conversion rates and booking trends</li>
+          <li>Ad ROI by channel and acquisition cost</li>
         </ul>
       </div>
       <div class="report-card reveal">
@@ -935,6 +991,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         <ul class="report-list">
           <li>Revenue decomposition, LTV, churn by segment</li>
           <li>Capacity and hiring outlook</li>
+          <li>Customer retention and repeat business rates</li>
+          <li>Seasonality forecasts and pricing strategy shifts</li>
         </ul>
       </div>
     </div>
@@ -1113,6 +1171,87 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         </div>
       </div>
     </div>
+
+    <!-- Блок сертификатов -->
+    <div class="certifications reveal">
+      <div class="cert-label">Certified expertise</div>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="14" width="4" height="7" rx="1" fill="#F2C811"/>
+              <rect x="10" y="9" width="4" height="12" rx="1" fill="#F2C811"/>
+              <rect x="17" y="4" width="4" height="17" rx="1" fill="#F2C811"/>
+            </svg>
+          </div>
+          <div class="cert-name">Microsoft PL-300</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#FF9900"/>
+              <path d="M2 17L12 22L22 17" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="#FF9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">AWS Data Analytics</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 20H8V10H4V20Z" fill="#F9AB00"/>
+              <path d="M10 20H14V4H10V20Z" fill="#F9AB00"/>
+              <path d="M16 20H20V14H16V20Z" fill="#F9AB00"/>
+            </svg>
+          </div>
+          <div class="cert-name">Google Analytics</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2V8M12 16V22M2 12H8M16 12H22M4.5 4.5L9 9M15 15L19.5 19.5M19.5 4.5L15 9M9 15L4.5 19.5" stroke="#E97627" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">Tableau Specialist</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2V22M2 12H22M5 5L19 19M19 5L5 19" stroke="#29B5E8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">SnowPro Core</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="#FF694A" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" fill="#FF694A"/>
+            </svg>
+          </div>
+          <div class="cert-name">dbt Analytics Engineering</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#4285F4"/>
+              <path d="M2 17L12 22L22 17" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="#4285F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">Google Data Analytics</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="#0F62FE" stroke-width="2"/>
+              <path d="M7 7V17M12 7V17M17 7V17" stroke="#0F62FE" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-name">IBM Data Analyst</div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1134,14 +1273,69 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; }
         </div>
       </div>
       <div class="reveal">
-        <ul class="price-features">
-          <li>Daily dashboard access</li>
-          <li>Weekly deep-dive — every Monday, in text / deck / call</li>
-          <li>Monthly strategic review with trend analysis</li>
-          <li>Weekly, monthly, and annual calls with the team</li>
-          <li>Direct Slack or email line to your analyst</li>
-          <li>No contract, cancel anytime</li>
-        </ul>
+        <div class="price-features">
+          
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">Daily dashboard access</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>Log in anytime to see live metrics. We track service calls, average ticket size, close rates, and callbacks as they happen, so you're never flying blind.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">Weekly deep-dive — every Monday, in text / deck / call</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>Your Monday morning briefing. Choose how you want to receive it: a concise text digest, a presentation deck, or a 15-minute live walkthrough with your analyst.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">Monthly strategic review with trend analysis</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>A deeper look at the big picture. We analyze month-over-month trends, revenue decomposition, and customer lifetime value (LTV) to help you make long-term decisions.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">Weekly, monthly, and annual calls with the team</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>We don't just send reports. We schedule regular check-ins (weekly, monthly, and an annual deep-dive) to discuss findings, adjust strategies, and answer your questions.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">Direct Slack or email line to your analyst</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>Skip the support tickets. You get a dedicated channel to message your analyst directly. Have a question about a sudden spike or drop? Just ask.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <button class="feature-header">
+              <span class="feature-title">No contract, cancel anytime</span>
+              <span class="feature-icon">+</span>
+            </button>
+            <div class="feature-content">
+              <p>We earn your business every month. There are no lock-in periods, no setup fees, and no penalties. If it's not working for you, you can cancel with a single click.</p>
+            </div>
+          </div>
+
+        </div>
         <div class="price-cta">
           <a href="#contact" class="btn btn-primary">Talk to us →</a>
         </div>
@@ -1277,17 +1471,35 @@ document.querySelectorAll('.viz-bar').forEach(el => barIO.observe(el));
 // ============ INTERACTIVE PREVIEW TABS ============
 document.querySelectorAll('.format-tab').forEach(tab => {
   tab.addEventListener('click', () => {
-    // Переключаем активный класс
     document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
     
-    // Меняем текст превью, чтобы было видно, что интерфейс отреагировал
     const meta = document.getElementById('previewMeta');
     const format = tab.dataset.format;
     
     if (format === 'text') meta.textContent = 'Weekly digest · Human-reviewed';
     if (format === 'deck') meta.textContent = 'Presentation deck · Human-reviewed';
     if (format === 'call') meta.textContent = 'Live walkthrough · Human-led';
+  });
+});
+
+// ============ PRICING ACCORDION ============
+document.querySelectorAll('.feature-header').forEach(header => {
+  header.addEventListener('click', () => {
+    const content = header.nextElementSibling;
+    const isOpen = header.classList.contains('active');
+
+    // Close all others
+    document.querySelectorAll('.feature-header').forEach(h => {
+      h.classList.remove('active');
+      h.nextElementSibling.classList.remove('open');
+    });
+
+    // If it wasn't open, open it
+    if (!isOpen) {
+      header.classList.add('active');
+      content.classList.add('open');
+    }
   });
 });
 
